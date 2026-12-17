@@ -1,0 +1,304 @@
+{
+  "created_at": "2026-12-17T11:58:23.607212Z",
+  "updated_at": "2026-12-17T11:59:29.448430Z",
+  "created_by": "vinaya@bighammer.ai",
+  "updated_by": "vinaya@bighammer.ai",
+  "is_deleted": false,
+  "deleted_by": null,
+  "tenant_id": 2,
+  "pipeline_id": 2990,
+  "pipeline_name": "cj_e2e_orders_load",
+  "pipeline_key": "cj_e2e_orders_load",
+  "bh_project_id": 3,
+  "notes": "",
+  "tags": {},
+  "status": "active",
+  "pipeline_version_id": null,
+  "bh_project_name": null,
+  "bh_github_username": null,
+  "pipeline_json": {
+    "$schema": "https://json-schema.org/draft-07/schema#",
+    "name": "cj_e2e_orders_load",
+    "description": "Requirement Pipeline",
+    "version": "1.0.0",
+    "engine_type": "python",
+    "mode": "ENGINE",
+    "parameters": [],
+    "connections": {
+      "source-sql-conn": {
+        "connection_config_id": 417,
+        "name": "source-sql-conn",
+        "connection_config_name": "source-sql-conn",
+        "connection_type": "MsSQL",
+        "auth_type": "password",
+        "host": "bh-nprd-d-westus3-sqlwi-poc.database.windows.net",
+        "database": "wipoc",
+        "schema": "cj_e2e_test",
+        "port": 1433,
+        "secret_name": "bh-mssql-sourcesqlconn"
+      },
+      "target-postgres-conn": {
+        "connection_config_id": 418,
+        "name": "target-postgres-conn",
+        "connection_config_name": "target-postgres-conn",
+        "connection_type": "PostgreSQL",
+        "database": "sample_db",
+        "schema": "cj_e2e_test",
+        "driver": "org.postgresql.Driver",
+        "host": "4.227.38.66",
+        "port": "5434",
+        "secret_name": "bh-postgres-targetpostgresconn"
+      }
+    },
+    "sources": {
+      "orders": {
+        "data_src_id": 6686,
+        "name": "orders",
+        "source_type": "Relational",
+        "table_name": "orders",
+        "connection": {
+          "$ref": "#/connections/source-sql-conn"
+        },
+        "fields": [
+          "order_id",
+          "customer_id",
+          "order_date",
+          "product",
+          "quantity",
+          "unit_price",
+          "status"
+        ],
+        "schema": [
+          {
+            "name": "order_id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "customer_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "order_date",
+            "type": "date",
+            "nullable": false
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "quantity",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "unit_price",
+            "type": "decimal(10,2)",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": false
+          }
+        ],
+        "db_schema": "cj_e2e_test"
+      }
+    },
+    "targets": {
+      "orders_out": {
+        "data_src_id": 6687,
+        "name": "orders_out",
+        "target_type": "Relational",
+        "table_name": "orders_out",
+        "load_mode": "overwrite",
+        "connection": {
+          "$ref": "#/connections/target-postgres-conn"
+        },
+        "schema": "cj_e2e_test",
+        "fields": [
+          {
+            "name": "order_id",
+            "type": "Integer",
+            "nullable": false,
+            "is_pk": true
+          },
+          {
+            "name": "customer_id",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "order_date",
+            "type": "Date",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "product",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "quantity",
+            "type": "Integer",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "unit_price",
+            "type": "Decimal",
+            "nullable": true,
+            "is_pk": false
+          },
+          {
+            "name": "status",
+            "type": "String",
+            "nullable": true,
+            "is_pk": false
+          }
+        ]
+      }
+    },
+    "transformations": [
+      {
+        "name": "orders",
+        "transformation": "Reader",
+        "dependent_on": [],
+        "source": {
+          "$ref": "#/sources/orders"
+        },
+        "rename_columns": {
+          "order_id": "order_id_src_1",
+          "customer_id": "customer_id_src_1",
+          "order_date": "order_date_src_1",
+          "product": "product_src_1",
+          "quantity": "quantity_src_1",
+          "unit_price": "unit_price_src_1",
+          "status": "status_src_1"
+        },
+        "schema": [
+          {
+            "name": "order_id",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "customer_id",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "order_date",
+            "type": "date",
+            "nullable": false
+          },
+          {
+            "name": "product",
+            "type": "string",
+            "nullable": false
+          },
+          {
+            "name": "quantity",
+            "type": "integer",
+            "nullable": false
+          },
+          {
+            "name": "unit_price",
+            "type": "decimal(10,2)",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "string",
+            "nullable": false
+          }
+        ],
+        "read_options": {
+          "dbtable": "orders"
+        }
+      },
+      {
+        "name": "orders_out",
+        "transformation": "Writer",
+        "dependent_on": [
+          "orders_out_final"
+        ],
+        "target": {
+          "$ref": "#/targets/orders_out"
+        },
+        "write_options": {
+          "mode": "overwrite",
+          "dbtable": "orders_out"
+        }
+      },
+      {
+        "name": "orders_out_final",
+        "transformation": "Expression",
+        "dependent_on": [
+          "orders_out_rename"
+        ],
+        "rename_columns": {},
+        "select_columns": [
+          "order_id",
+          "customer_id",
+          "order_date",
+          "product",
+          "quantity",
+          "unit_price",
+          "status"
+        ]
+      },
+      {
+        "name": "filter_non_cancelled",
+        "transformation": "Filter",
+        "dependent_on": [
+          "orders"
+        ],
+        "condition": "status_src_1 != 'CANCELLED'"
+      },
+      {
+        "name": "orders_out_rename",
+        "transformation": "Expression",
+        "dependent_on": [
+          "filter_non_cancelled"
+        ],
+        "select_columns": [
+          "order_id",
+          "customer_id",
+          "order_date",
+          "product",
+          "quantity",
+          "unit_price",
+          "status"
+        ],
+        "rename_columns": {
+          "order_id_src_1": "order_id",
+          "customer_id_src_1": "customer_id",
+          "order_date_src_1": "order_date",
+          "product_src_1": "product",
+          "quantity_src_1": "quantity",
+          "unit_price_src_1": "unit_price",
+          "status_src_1": "status"
+        }
+      }
+    ],
+    "target_prep": {
+      "orders_out": "orders_out_rename"
+    }
+  },
+  "draft_pipeline_json": null,
+  "pipeline_type": "requirement",
+  "engine_type": "python",
+  "total_test_scenario": null,
+  "passed_test": null,
+  "failed_test": null,
+  "sme_recommendations_count": null,
+  "process_status": null,
+  "pipeline_parameters": []
+}
